@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sigurica</title>
+<style>
+body{font-family:Arial;margin:0;background:#f3f4f6}
+header{background:#1d4ed8;color:white;padding:20px;text-align:center}
+.container{max-width:900px;margin:auto;padding:20px}
+.card{background:white;padding:15px;margin:10px 0;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
+input,textarea{width:100%;padding:10px;margin:5px 0;border-radius:8px;border:1px solid #ccc}
+button{background:#16a34a;color:white;padding:10px;border:none;border-radius:8px;cursor:pointer}
+.post{background:white;padding:15px;margin:10px 0;border-radius:12px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Sigurica</h1>
+<p>Objave za posjetitelje</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>Dodaj objavu (Admin)</h2>
+<input id="title" placeholder="Naslov objave">
+<textarea id="content" placeholder="Sadržaj"></textarea>
+<button onclick="addPost()">Objavi</button>
+</div>
+
+<div id="posts"></div>
+
+</div>
+
+<script>
+function addPost(){
+  let t=document.getElementById('title').value;
+  let c=document.getElementById('content').value;
+  if(!t) return;
+
+  let div=document.createElement('div');
+  div.className='post';
+  div.innerHTML="<h3>"+t+"</h3><p>"+c+"</p>";
+
+  document.getElementById('posts').prepend(div);
+
+  document.getElementById('title').value="";
+  document.getElementById('content').value="";
+}
+</script>
+
+</body>
+</html>
